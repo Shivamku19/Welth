@@ -10,6 +10,9 @@ jobs:
   lint-and-test:
     name: Lint & Unit Tests
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: "postgresql://ci:ci@localhost:5432/welth"
+      DIRECT_URL: "postgresql://ci:ci@localhost:5432/welth"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
