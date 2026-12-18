@@ -1,6 +1,12 @@
 # 💸 Welth - One Stop Finance Platform
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-mywelth.vercel.app-000000?style=for-the-badge&logo=vercel)](https://mywelth.vercel.app)
+[![CI](https://github.com/Shivamku19/Welth/actions/workflows/ci.yml/badge.svg)](https://github.com/Shivamku19/Welth/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](./LICENSE)
+
 Welth is a modern, AI-powered financial management platform designed to help you take control of your finances. Manage your money smarter with beautiful visualizations, automated tracking, and intelligent AI insights.
+
+🔗 **Live App:** [https://mywelth.vercel.app](https://mywelth.vercel.app)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
 ![React](https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react)
@@ -139,6 +145,16 @@ Welth features a modular, big-tech standard footer architecture (`components/foo
 - **Brand Column**: Accessible vector social channels (X, GitHub, LinkedIn, Discord, YouTube).
 - **Directory Grid**: Multi-column responsive layout for Product, Solutions, Resources, and Company links with feature pills (`AI`, `OCR`, `We're hiring`).
 - **Sub-Footer**: Dynamic copyright, legal links, region/currency selector, and smooth back-to-top scroll.
+
+## 🧪 Running Tests
+
+```bash
+npm test
+```
+
+## 📄 License
+
+This project is licensed under the [MIT License](./LICENSE).
 
 ## 👨‍💻 Author
 
