@@ -2,7 +2,7 @@
 // Displays a detailed list of transactions with filtering, sorting, and bulk actions.
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { format } from "date-fns";
 import { ChevronDown, ChevronUp, MoreHorizontal, Search, Trash, X, RefreshCw, Clock } from "lucide-react";
 import { toast } from "sonner";
@@ -47,7 +47,7 @@ export function TransactionTable({ transactions }) {
   const [typeFilter, setTypeFilter] = useState("");
   const [recurringFilter, setRecurringFilter] = useState("");
 
-  const { fn: deleteTransactions, loading: isDeleting, data: deleteResponse } = useFetch(bulkDeleteTransaction);
+  const { fn: deleteTransactions, loading: isDeleting } = useFetch(bulkDeleteTransaction);
 
   const handleSort = (key) => {
     let direction = "asc";
@@ -117,18 +117,19 @@ export function TransactionTable({ transactions }) {
     }
   };
 
-  const handleDelete = async () => {
-    if (!window.confirm("Are you sure you want to delete selected transactions?")) return;
-    await deleteTransactions(selectedIds);
-  };
-  
-  useEffect(() => {
-    if (deleteResponse?.success) {
+  const runDelete = async (ids) => {
+    const res = await deleteTransactions(ids);
+    if (res?.success) {
       toast.success("Transactions deleted successfully");
       setSelectedIds([]);
       router.refresh();
     }
-  }, [deleteResponse, router]);
+  };
+
+  const handleDelete = async () => {
+    if (!window.confirm("Are you sure you want to delete selected transactions?")) return;
+    await runDelete(selectedIds);
+  };
 
   const handleClearFilters = () => {
     setSearchTerm("");
@@ -314,7 +315,7 @@ export function TransactionTable({ transactions }) {
                             className="text-destructive focus:text-destructive"
                             onClick={() => {
                               if (window.confirm("Are you sure you want to delete this transaction?")) {
-                                deleteTransactions([transaction.id]);
+                                runDelete([transaction.id]);
                               }
                             }}
                           >

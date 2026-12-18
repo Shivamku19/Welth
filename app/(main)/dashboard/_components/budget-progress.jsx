@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   Card,
   CardContent,
@@ -22,11 +22,14 @@ export function BudgetProgress({ initialBudget, currentExpenses }) {
   );
   const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(() => {
+  const [prevBudgetAmount, setPrevBudgetAmount] = useState(initialBudget?.amount);
+
+  if (initialBudget?.amount !== prevBudgetAmount) {
+    setPrevBudgetAmount(initialBudget?.amount);
     if (initialBudget?.amount) {
       setNewBudget(initialBudget.amount.toString());
     }
-  }, [initialBudget]);
+  }
 
   const percentUsed = initialBudget
     ? (currentExpenses / initialBudget.amount) * 100
